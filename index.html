@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A self-contained security operations toolkit: password strength &amp; breach checking, phishing detection, a vulnerability dashboard, a phishing-simulation trainer, client-side file encryption, an intrusion-detection demo, and a cybersecurity quiz.">
+<meta name="theme-color" content="#090d13">
+<title>CONSOLE // Security Operations Toolkit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 2 L21 6 V12 C21 17 17.5 20.5 12 22 C6.5 20.5 3 17 3 12 V6 Z' fill='%23090d13' stroke='%234fd1c9' stroke-width='1.6'/%3E%3Cpath d='M8.2 12.3 L10.8 15 L16 9' stroke='%234fd1c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="special.css">
+</head>
+<body>
+
+<div class="console">
+
+  <!-- ============ TOP STATUS BAR ============ -->
+  <header class="statusbar">
+    <div class="statusbar__brand">
+      <svg class="statusbar__mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2 L21 6 V12 C21 17 17.5 20.5 12 22 C6.5 20.5 3 17 3 12 V6 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M8.2 12.3 L10.8 15 L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      CONSOLE <span class="statusbar__brand-sub">// sec-ops toolkit</span>
+    </div>
+    <div class="statusbar__mid" id="breadcrumb">00 // BRIEFING</div>
+    <div class="statusbar__right">
+      <span class="threat-badge" id="threatBadge" data-level="guarded">THREAT LEVEL: GUARDED</span>
+      <span class="clock" id="clock">00:00:00 UTC</span>
+    </div>
+  </header>
+
+  <div class="console__body">
+
+    <!-- ============ SIDE NAV ============ -->
+    <nav class="rail" aria-label="Module navigation">
+      <button class="rail__item is-active" data-target="briefing">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 8.5 L13 13 L8.5 15.5 L11 11 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="rail__code">00</span><span class="rail__label">Briefing</span>
+      </button>
+      <button class="rail__item" data-target="cipher">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="15" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M11 12 L20 3 M17 6 L19.5 8.5 M14 9 L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="rail__code">01</span><span class="rail__label">Cipher-Check</span>
+      </button>
+      <button class="rail__item" data-target="hookscan">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 V13 A4 4 0 0 0 17 13 V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="4" r="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M19 15 L21.5 17.5 M21.5 15 L19 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="rail__code">02</span><span class="rail__label">Hook-Scan</span>
+      </button>
+      <button class="rail__item" data-target="scangrid">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M11 11 L11 5 A6 6 0 0 1 17 11 Z" fill="currentColor" opacity=".55"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="rail__code">03</span><span class="rail__label">Scan-Grid</span>
+      </button>
+      <button class="rail__item" data-target="redflag">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3 V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 4 H17 L14.5 7.5 L17 11 H6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="rail__code">04</span><span class="rail__label">Red-Flag</span>
+      </button>
+      <button class="rail__item" data-target="vault">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5 V7.5 A4 4 0 0 1 16 7.5 V10.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>
+        <span class="rail__code">05</span><span class="rail__label">Vault</span>
+      </button>
+      <button class="rail__item" data-target="sentinel">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13 Q12 3 21 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 17 Q12 24 22 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/><circle cx="12" cy="13" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="rail__code">06</span><span class="rail__label">Sentinel</span>
+      </button>
+      <button class="rail__item" data-target="drill">
+        <svg class="rail__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+        <span class="rail__code">07</span><span class="rail__label">Drill</span>
+      </button>
+    </nav>
+
+    <!-- ============ MAIN PANEL ============ -->
+    <main class="stage">
+
+      <!-- 00 BRIEFING -->
+      <section class="panel is-active" id="panel-briefing" data-title="00 // BRIEFING">
+        <div class="hud hud--hero">
+          <div class="hero-top">
+            <div class="hero-copy">
+              <p class="eyebrow">MISSION BRIEFING</p>
+              <h1 class="hero-title">Seven consoles.<br>One <span class="grad-text">security desk</span>.</h1>
+              <p class="hero-sub">A self-contained toolkit for practicing the everyday judgment calls of a security analyst — spotting weak credentials, catching a phishing lure, reading a vulnerability queue, and knowing your own blind spots. Everything runs locally in this page. Nothing you type here is sent to a server, except the one optional, privacy-preserving breach lookup in module 01, which is clearly marked.</p>
+              <div class="hero-stats">
+                <div><span>7</span><label>modules</label></div>
+                <div><span>0</span><label>data leaves this page</label></div>
+                <div><span>100%</span><label>client-side</label></div>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 220">
+                <circle cx="110" cy="110" r="100" class="radar-ring"/>
+                <circle cx="110" cy="110" r="70" class="radar-ring"/>
+                <circle cx="110" cy="110" r="40" class="radar-ring"/>
+                <line x1="10" y1="110" x2="210" y2="110" class="radar-cross"/>
+                <line x1="110" y1="10" x2="110" y2="210" class="radar-cross"/>
+                <g class="radar-sweep">
+                  <path d="M110 110 L110 10 A100 100 0 0 1 195 60 Z"/>
+                </g>
+                <circle cx="150" cy="70" r="3" class="radar-blip radar-blip--a"/>
+                <circle cx="70" cy="145" r="3" class="radar-blip radar-blip--b"/>
+                <circle cx="110" cy="110" r="3.5" class="radar-core"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-grid">
+            <div class="hero-card" data-goto="cipher">
+              <span class="hero-card__code">01</span>
+              <h3>Cipher-Check</h3>
+              <p>Rate a password's strength and check it against known breach data.</p>
+            </div>
+            <div class="hero-card" data-goto="hookscan">
+              <span class="hero-card__code">02</span>
+              <h3>Hook-Scan</h3>
+              <p>Run a URL or email body through a phishing heuristics engine.</p>
+            </div>
+            <div class="hero-card" data-goto="scangrid">
+              <span class="hero-card__code">03</span>
+              <h3>Scan-Grid</h3>
+              <p>Read a simulated vulnerability queue like a triage analyst.</p>
+            </div>
+            <div class="hero-card" data-goto="redflag">
+              <span class="hero-card__code">04</span>
+              <h3>Red-Flag</h3>
+              <p>Pick apart staged phishing emails, element by element.</p>
+            </div>
+            <div class="hero-card" data-goto="vault">
+              <span class="hero-card__code">05</span>
+              <h3>Vault</h3>
+              <p>Encrypt and decrypt a file in-browser with AES-GCM.</p>
+            </div>
+            <div class="hero-card" data-goto="sentinel">
+              <span class="hero-card__code">06</span>
+              <h3>Sentinel</h3>
+              <p>Watch a simulated traffic feed and flag anomalies live.</p>
+            </div>
+            <div class="hero-card" data-goto="drill">
+              <span class="hero-card__code">07</span>
+              <h3>Drill</h3>
+              <p>Fifteen questions to pressure-test what you've learned.</p>
+            </div>
+          </div>
+          <p class="disclaimer">All scan, vulnerability, and traffic data in this console is simulated for training purposes. Nothing here scans real infrastructure.</p>
+        </div>
+      </section>
+
+      <!-- 01 CIPHER-CHECK -->
+      <section class="panel" id="panel-cipher" data-title="01 // CIPHER-CHECK — Password Strength &amp; Breach Lookup">
+        <div class="hud">
+          <div class="panel-head">
+            <div class="panel-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="15" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M11 12 L20 3 M17 6 L19.5 8.5 M14 9 L16 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div>
+              <p class="eyebrow">MODULE 01</p>
+              <h2 class="panel-title">Cipher-Check</h2>
+            </div>
+          </div>
+          <p class="panel-sub">Type a password to see it scored live. Nothing here leaves your browser unless you press the breach-lookup button below, which uses a k-anonymity model: only the first 5 characters of a SHA-1 hash are ever sent — never the password itself.</p>
+
+          <div class="field-row">
+            <label class="field" for="pwInput">
+              <span class="field__label">Password</span>
+              <div class="field__input-wrap">
+                <input type="password" id="pwInput" autocomplete="off" spellcheck="false" placeholder="Type a password to analyze...">
+                <button type="button" class="field__toggle" id="pwToggle" aria-label="Show password">SHOW</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="meter">
+            <div class="meter__track"><div class="meter__fill" id="pwFill"></div></div>
+            <div class="meter__labels">
+              <span id="pwStrengthLabel">—</span>
+              <span id="pwEntropy">entropy: — bits</span>
+            </div>
+          </div>
+
+          <div class="checklist" id="pwChecklist"></div>
+
+          <div class="breach-row">
+            <button class="btn btn--primary" id="pwBreachBtn">RUN BREACH LOOKUP</button>
+            <div class="breach-result" id="pwBreachResult"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 HOOK-SCAN -->
+      <section class="panel" id="panel-hookscan" data-title="02 // HOOK-SCAN — Phishing URL &amp; Email Detector">
+        <div class="hud">
+          <div class="panel-head">
+            <div class="panel-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 V13 A4 4 0 0 0 17 13 V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="4" r="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M19 15 L21.5 17.5 M21.5 15 L19 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div>
+              <p class="eyebrow">MODULE 02</p>
+              <h2 class="panel-title">Hook-Scan</h2>
+            </div>
+          </div>
+          <p class="panel-sub">Heuristic pattern-matching, the same kind of signals a human reviewer looks for. Not a machine-learning classifier — treat the verdict as a checklist, not a guarantee.</p>
+
+          <div class="tabswitch" role="tablist">
+            <button class="tabswitch__btn is-active" data-hooktab="url">URL</button>
+            <button class="tabswitch__btn" data-hooktab="email">EMAIL BODY</button>
+          </div>
+
+          <div class="hooktab is-active" id="hooktab-url">
+            <input type="text" id="urlInput" class="text-input" placeholder="Paste a URL, e.g. https://example.com/login" spellcheck="false">
+            <button class="btn btn--primary" id="urlScanBtn">SCAN URL</button>
+          </div>
+
+          <div class="hooktab" id="hooktab-email">
+            <textarea id="emailInput" class="textarea-input" rows="8" placeholder="Paste the raw email text (headers optional, body included)..."></textarea>
+            <button class="btn btn--primary" id="emailScanBtn">SCAN EMAIL</button>
+          </div>
+
+          <div class="scan-verdict" id="hookVerdict"></div>
+          <div class="flag-list" id="hookFlags"></div>
+        </div>
+      </section>
+
+      <!-- 03 SCAN-GRID -->
+      <section class="panel" id="panel-scangrid" data-title="03 // SCAN-GRID — Vulnerability Dashboard (Simulated)">
+        <div class="hud">
+          <div class="panel-head">
+            <div class="panel-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M11 11 L11 5 A6 6 0 0 1 17 11 Z" fill="currentColor" opacity=".55"/><path d="M16 16 L21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <div>
+              <p class="eyebrow">MODULE 03 · SIMULATED DATA</p>
+              <h2 class="panel-title">Scan-Grid</h2>
+            </div>
+          </div>
+          <p class="panel-sub">Generates a fictional vulnerability queue so you can practice triage. No real host is scanned or contacted.</p>
+
+          <div class="scangrid-controls">
+            <button class="btn btn--primary" id="runScanBtn">RUN SIMULATED SCAN</button>
+            <div class="sev-filters" id="sevFilters">
+              <button class="sev-chip is-active" data-sev="all">ALL</button>
+              <button class="sev-chip" data-sev="Critical">CRITICAL</button>
+              <button class="sev-chip" data-sev="High">HIGH</button>
+              <button class="sev-chip" data-sev="Medium">MEDIUM</button>
+              <button class="sev-chip" data-sev="Low">LOW</button>
+            </div>
+          </div>
+
+          <div class="summary-cards" id="scanSummary"></div>
+          <div class="bar-chart" id="scanChart"></div>
+          <div class="table-wrap">
+            <table class="data-table" id="scanTable">
+              <thead>
+                <tr><th>ID</th><th>Component</th><th>Severity</th><th>Description</th><th>Status</th></tr>
+              </thead>
+              <tbody id="scanTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 RED-FLAG -->
+      <section class="panel" id="panel-redflag" data-title="04 // RED-FLAG — Phishing Simulation Trainer">
+        <div class="hud">
+          <div class="panel-head">
+            <div class="panel-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3 V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 4 H17 L14.5 7.5 L17 11 H6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            <div>
+              <p class="eyebrow">MODULE 04 · STAGED EXAMPLES</p>
+              <h2 class="panel-title">Red-Flag</h2>
+            </div>
+          </div>
+          <p class="panel-sub">Every email below is a fabricated training example — no real brand, sender, or victim. Click the numbered elements you think are suspicious, then reveal the answer key.</p>
+          <div id="redflagStage"></div>
+          <div class="redflag-nav">
+            <button class="btn btn--ghost" id="rfPrev">← PREV</button>
+            <span id="rfCounter">1 / 3</span>
+            <button class="btn btn--ghost" id="rfNext">NEXT →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 VAULT -->
+      <section class="panel" id="panel-vault" data-title="05 // VAULT — Client-Side Encrypted File Sharing">
+        <div class="hud">
+          <div class="panel-head">
+            <div class="panel-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5 V7.5 A4 4 0 0 1 16 7.5 V10.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg></div>
+            <div>
+              <p class="eyebrow">MODULE 05 · LOCAL ONLY</p>
+              <h2 class="panel-title">Vault</h2>
+            </div>
+          </div>
+          <p class="panel-sub">Encrypts a file entirely in your browser using AES-256-GCM, with the key derived from your passphrase via PBKDF2. Nothing is uploaded — this demonstrates the mechanics of encrypted sharing, not a hosted service. Save the .vault file and hand it to someone alongside the passphrase through a separate channel.</p>
+
+          <div class="vault-grid">
+            <div class="vault-col">
+              <h3 class="vault-col__title">Encrypt</h3>
+              <input type="file" id="encFileInput" class="file-input">
+              <input type="password" id="encPass" class="text-input" placeholder="Passphrase" autocomplete="off">
+              <button class="btn btn--primary" id="encBtn">ENCRYPT &amp; DOWNLOAD .vault</button>
+              <p class="vault-status" id="encStatus"></p>
+            </div>
+            <div class="vault-col">
+              <h3 class="vault-col__title">Decrypt</h3>
+              <input type="file" id="decFileInput" class="file-input" accept=".vault">
+              <input type="password" id="decPass" class="text-input" placeholder="Passphrase" autocomplete="off">
+              <button class="btn btn--primary" id="decBtn">DECRYPT &amp; DOWNLOAD</button>
+              <p class="vault-status" id="decStatus"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 SENTINEL -->
+      <section class="panel" id="panel-sentinel" data-title="06 // SENTINEL — Network Intrusion Detection (Simulated)">
+        <div class="hud">
+          <div class="panel-head">
+            <div class="panel-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13 Q12 3 21 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 17 Q12 24 22 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/><circle cx="12" cy="13" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div>
+              <p class="eyebrow">MODULE 06 · SIMULATED TRAFFIC</p>
+              <h2 class="panel-title">Sentinel</h2>
+            </div>
+          </div>
+          <p class="panel-sub">Streams synthetic network events and flags simple threshold-based anomalies (burst connection rates, known-bad ports). This is a teaching model of IDS logic, not a real packet monitor.</p>
+
+          <div class="sentinel-controls">
+            <button class="btn btn--primary" id="sentinelToggle">START FEED</button>
+            <div class="sentinel-stats">
+              <div><span id="sentEvents">0</span><label>events</label></div>
+              <div><span id="sentAlerts">0</span><label>alerts</label></div>
+            </div>
+          </div>
+
+          <div class="table-wrap sentinel-table-wrap">
+            <table class="data-table" id="sentinelTable">
+              <thead>
+                <tr><th>Time</th><th>Src IP</th><th>Dst Port</th><th>Proto</th><th>Bytes</th><th>Flag</th></tr>
+              </thead>
+              <tbody id="sentinelBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 DRILL -->
+      <section class="panel" id="panel-drill" data-title="07 // DRILL — Cybersecurity &amp; Phishing Quiz">
+        <div class="hud">
+          <div class="panel-head">
+            <div class="panel-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+            <div>
+              <p class="eyebrow">MODULE 07</p>
+              <h2 class="panel-title">Drill</h2>
+            </div>
+          </div>
+          <p class="panel-sub" id="drillIntro">15 questions. Your score appears at the end.</p>
+          <div id="drillStage"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footbar">
+    <span>CONSOLE — a local, in-browser security training toolkit</span>
+    <span class="footbar__sep">·</span>
+    <span>No accounts. No servers. No telemetry.</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
